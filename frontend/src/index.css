@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 16%;
+
+    /* Brand Colors (New) */
+    --trust-blue: 222 76% 34%;        /* #1E3A8A */
+    --explorer-teal: 164 91% 34%;     /* #0E9F6E */
+    --sunset-coral: 24 98% 54%;       /* #F97316 */
+    --soft-gold: 48 96% 53%;           /* #FACC15 */
+    --warm-sand: 46 97% 97%;           /* #F8F7F4 */
+    --slate-gray: 216 42% 27%;         /* #334155 */
+    --mist-blue: 204 49% 92%;          /* #E5EEF5 */
+
+    /* Reddit Orange - Primary Brand Color */
+    --primary: 18 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark Charcoal - Secondary */
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Light Grey Backgrounds */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent Orange (lighter) */
+    --accent: 18 100% 96%;
+    --accent-foreground: 18 100% 50%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 18 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Global Utility Classes Using the Palette */
+.bg-trust-blue { background-color: hsl(var(--trust-blue)) !important; }
+.text-trust-blue { color: hsl(var(--trust-blue)) !important; }
+
+.bg-explorer-teal { background-color: hsl(var(--explorer-teal)) !important; }
+.text-explorer-teal { color: hsl(var(--explorer-teal)) !important; }
+
+.bg-sunset-coral { background-color: hsl(var(--sunset-coral)) !important; }
+.text-sunset-coral { color: hsl(var(--sunset-coral)) !important; }
+
+.bg-soft-gold { background-color: hsl(var(--soft-gold)) !important; }
+.text-soft-gold { color: hsl(var(--soft-gold)) !important; }
+
+.bg-warm-sand { background-color: hsl(var(--warm-sand)) !important; }
+.text-slate-gray { color: hsl(var(--slate-gray)) !important; }
+
+.bg-mist-blue { background-color: hsl(var(--mist-blue)) !important; }
+
+.brush-text {
+  background: linear-gradient(90deg, #ff6b6b, #845ef7, #339af0);
+  -webkit-mask-image: url('/src/assets/brush-texture.png');
+  mask-image: url('/src/assets/brush-texture.png');
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer base {
+  * {
+    @apply border-transparent;
+  }
+
+  .border {
+    border-color: hsl(var(--border)) !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
